@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  firebase-emulator:
+    image: spine3/firebase-emulator
+    ports:
+      - "4000:4000"   # Emulator UI
+      - "8080:8080"   # Firestore
+      - "9099:9099"   # Auth
+      - "9199:9199"   # Storage
+    volumes:
+      - ./firebase.json:/home/node/firebase.json
+      - ./.firebaserc:/home/node/.firebaserc
+    environment:
+      - FIREBASE_PROJECT_ID=demo-project
+    command: firebase emulators:start --project demo-project
