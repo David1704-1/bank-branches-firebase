@@ -1,0 +1,1 @@
+export { BankBranchModel } from './BankBranch';

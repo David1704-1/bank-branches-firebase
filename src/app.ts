@@ -1,16 +1,16 @@
 import express, { Application, Request, Response } from 'express';
-import cors from 'cors';
 import { errorHandler } from './middleware';
 import functions from './functions';
+import cors from 'cors';
 import { config } from './config';
 
 const createApp = (): Application => {
   const app = express();
 
   app.use(express.json());
+  app.use(cors());
 
-  // Root endpoint
-  app.get('/', (req: Request, res: Response) => {
+  app.get('/', (_req: Request, res: Response) => {
     res.json({
       message: 'Bank Branches Firebase API',
       version: '1.0.0',

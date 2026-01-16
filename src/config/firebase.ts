@@ -11,4 +11,5 @@ const initializeFirebase = () => {
   console.log('Firebase Admin SDK initialized for emulator');
 };
 
+export const getFirestore = () => admin.firestore();
 export { admin, initializeFirebase };
