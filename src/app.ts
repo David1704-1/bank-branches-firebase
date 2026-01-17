@@ -2,6 +2,7 @@ import express, { Application, Request, Response } from 'express';
 import { errorHandler } from './middleware';
 import functions from './functions';
 import cors from 'cors';
+import morgan from 'morgan';
 import { config } from './config';
 
 const createApp = (): Application => {
@@ -9,6 +10,8 @@ const createApp = (): Application => {
 
   app.use(express.json());
   app.use(cors());
+  app.use(morgan('combined'));
+  app.use(errorHandler);
 
   app.get('/', (_req: Request, res: Response) => {
     res.json({
@@ -19,8 +22,6 @@ const createApp = (): Application => {
   });
 
   app.use('/', functions);
-
-  app.use(errorHandler);
 
   return app;
 };
